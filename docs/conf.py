@@ -84,6 +84,8 @@ html_context = {
 templates_path = ["_templates"]
 html_static_path = ["_static"]
 html_css_files = ["reactor.css"]
+# crops long cell outputs, under a button that shows them whole
+html_js_files = [("crop-outputs.js", {"defer": "defer"})]
 
 # The rustdoc output, staged by `just rustdoc` as build/rustdoc/api/rust/, is
 # copied verbatim to api/rust/ of the site.

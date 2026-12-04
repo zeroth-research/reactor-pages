@@ -69,3 +69,53 @@
     justify-content: center;
   }
 }
+
+/* The long text outputs of the tutorials' cells, cropped by crop-outputs.js, and the
+   button under each that shows it whole. */
+
+.cell_output .output-cropped pre {
+  /* lh: the line height the theme gives the output, which it sets after the page loads;
+     1rem: the top padding of the theme's pre */
+  max-height: calc(var(--crop-lines) * 1lh + 1rem);
+  overflow-y: hidden;
+}
+
+/* fades out the whole block, whose background (in the dark theme) is not the pre's */
+.cell_output .output-cropped {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 4em), transparent);
+}
+
+.output-crop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem auto 0;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 1rem;
+  background-color: var(--pst-color-surface);
+  color: var(--pst-color-link);
+  font-size: 0.85em;
+}
+
+.output-crop-toggle:hover,
+.output-crop-toggle:focus-visible {
+  border-color: var(--pst-color-link-hover);
+  color: var(--pst-color-link-hover);
+}
+
+@media print {
+  .cell_output .output-cropped pre {
+    max-height: none;
+  }
+
+  .cell_output .output-cropped {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .output-crop-toggle {
+    display: none;
+  }
+}
