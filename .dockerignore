@@ -1,0 +1,11 @@
+# The image needs the uv project, the reactor sources and the tutorials only.
+.git
+reactor/.git
+.venv
+build
+target
+reactor/target
+docs/tutorials/parked
+**/__pycache__
+**/.ipynb_checkpoints
+**/.DS_Store
