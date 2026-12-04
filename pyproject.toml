@@ -1,0 +1,52 @@
+[project]
+name = "reactor-pages"
+version = "0"
+description = "Documentation and tutorials of Reactor"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # the tutorials run against the pinned submodule
+    "reactor",
+    # reactor pins the version; listed here only for its source below,
+    # which uv applies to direct dependencies only
+    "torch",
+    # executing the tutorials
+    "ipykernel>=6.0",
+    "matplotlib>=3.8",
+    "pygame>=2.5",
+]
+
+[dependency-groups]
+# building the site
+docs = [
+    "sphinx>=8",
+    "myst-nb>=1.2",
+    "pydata-sphinx-theme>=0.16",
+]
+dev = [
+    "notebook>=7.0",
+    "sphinx-autobuild>=2024.10",
+]
+# the image the tutorials run in on Binder (see the Dockerfile): JupyterLab, and
+# JupyterHub for the `jupyterhub-singleuser` that BinderHub may start it with
+binder = [
+    "notebook>=7.0",
+    "jupyterlab>=4.0",
+    "jupyterhub>=5.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["docs", "dev"]
+# Built in this environment, so that the extension links the libtorch of the `torch`
+# installed here (the CPU-only one on Linux) and not that of an isolated build env.
+no-build-isolation-package = ["reactor"]
+
+[tool.uv.sources]
+reactor = { path = "reactor/python" }
+# No CUDA: the docs are built on CPU, and the CUDA wheels add several GB to each CI run.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

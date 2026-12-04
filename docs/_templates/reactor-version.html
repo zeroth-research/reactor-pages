@@ -1,0 +1,7 @@
+{%- if reactor_commit %}
+<p class="reactor-version">
+  Built against Reactor
+  <a href="{{ reactor_repo }}/commit/{{ reactor_commit }}"><code>{{ reactor_commit[:9] }}</code></a>
+  {%- if reactor_dirty %} with local changes{% endif %}.
+</p>
+{%- endif %}

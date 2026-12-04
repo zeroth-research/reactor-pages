@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Proposes moving the reactor submodule to the head of its `main` branch; the pull
+  # request's build executes every tutorial against it before the site moves along.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily

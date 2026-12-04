@@ -1,0 +1,8 @@
+{#- On the tutorials' pages: opens the notebook in JupyterLab on Binder, in the image
+    of the tutorials that the `binder` branch points to (see .github/workflows/pages.yml). -#}
+{%- if pagename.startswith("tutorials/") and page_source_suffix == ".ipynb" %}
+<a class="binder-launch" href="{{ binder_url }}?urlpath=lab/tree/{{ pagename }}.ipynb"
+   title="Run this notebook in JupyterLab on mybinder.org">
+  <img src="https://mybinder.org/badge_logo.svg" alt="Launch on Binder">
+</a>
+{%- endif %}
