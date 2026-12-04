@@ -72,13 +72,14 @@ uv lock        # if reactor's Python dependencies changed
 
 ## Binder
 
-Each tutorial page has a *launch binder* button, which opens the notebook in JupyterLab on
-[mybinder.org](https://mybinder.org). For each commit of `main`, CI builds the
-[`Dockerfile`](Dockerfile) (reactor built against a CPU-only torch, JupyterLab, and the
-tutorials), publishes it as `ghcr.io/zeroth-research/reactor-pages:<commit>` (and `:latest`),
-and force-pushes the `binder` branch: a single Dockerfile `FROM` that image. The buttons
-launch that branch, so Binder only pulls a ready image and serves exactly the tutorials,
-and the reactor, that the site shows. The image runs locally too:
+Each tutorial page has a *Launch on Binder* button (under its title, and at the top of its
+right sidebar), which opens the notebook in JupyterLab on [mybinder.org](https://mybinder.org).
+For each commit of `main`, CI builds the [`Dockerfile`](Dockerfile) (reactor built against
+a CPU-only torch, JupyterLab, and the tutorials), publishes it as
+`ghcr.io/zeroth-research/reactor-pages:<commit>` (and `:latest`), and force-pushes the
+`binder` branch: a single Dockerfile `FROM` that image. The buttons launch that branch, so
+Binder only pulls a ready image and serves exactly the tutorials, and the reactor, that the
+site shows. The image runs locally too:
 
 ```sh
 docker run --rm -p 8888:8888 ghcr.io/zeroth-research/reactor-pages

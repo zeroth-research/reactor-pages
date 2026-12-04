@@ -25,7 +25,7 @@ verify termination with Z3:
 
 ## Running them yourself
 
-- **In the browser:** the *launch binder* button at the top of each tutorial opens it in
+- **In the browser:** the *Launch on Binder* button at the top of each tutorial opens it in
   JupyterLab on [mybinder.org](https://mybinder.org), with Reactor installed. Binder is a free
   public service: starting a session can take a few minutes, longer just after this site
   changed, and a session ends after a few idle minutes, with your changes.

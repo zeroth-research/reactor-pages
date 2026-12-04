@@ -1,0 +1,11 @@
+{#- Under the title of each tutorial (conf.py inserts it): opens the notebook in
+    JupyterLab on Binder, in the image of the tutorials that the `binder` branch points
+    to (see .github/workflows/pages.yml). -#}
+<div class="run-tutorial d-print-none">
+  <div class="run-tutorial-text">
+    <p class="run-tutorial-title">Run this tutorial</p>
+    <p>Open this notebook in JupyterLab in your browser using Binder (starting may
+       take a minute or two). Or <a href="{{ run_locally }}">run it on your machine</a>.</p>
+  </div>
+  {% include "run-launch.html" %}
+</div>

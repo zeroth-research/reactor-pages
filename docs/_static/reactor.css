@@ -1,0 +1,71 @@
+/* The "Run this tutorial" banner under each tutorial's title, and its launch button,
+   which the right sidebar repeats (_templates/run-*.html, inserted by conf.py). */
+
+.run-tutorial {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--pst-color-border);
+  border-left: 0.3rem solid var(--pst-color-primary);
+  border-radius: 0.5rem;
+  background-color: var(--pst-color-surface);
+}
+
+.run-tutorial-text {
+  flex: 1;
+}
+
+.run-tutorial-text p {
+  margin: 0;
+}
+
+.run-tutorial-text .run-tutorial-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.15em;
+  font-weight: 600;
+  color: var(--pst-color-heading);
+}
+
+.run-tutorial-launch,
+.run-tutorial-launch:visited {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.4rem;
+  background-color: var(--pst-color-primary);
+  color: var(--pst-color-primary-text);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.run-tutorial-launch:hover,
+.run-tutorial-launch:focus-visible {
+  background-color: var(--pst-color-primary-highlight);
+  color: var(--pst-color-primary-text);
+  text-decoration: none;
+}
+
+.run-tutorial-sidebar {
+  margin-bottom: 1.5rem;
+}
+
+.run-tutorial-sidebar .run-tutorial-launch {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .run-tutorial {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .run-tutorial .run-tutorial-launch {
+    justify-content: center;
+  }
+}

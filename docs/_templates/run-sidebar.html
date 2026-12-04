@@ -1,0 +1,5 @@
+{#- At the top of the right sidebar of each tutorial, which stays in view as the page
+    scrolls; renders empty (and the theme leaves it out) on the other pages. -#}
+{%- if binder_launch %}
+<div class="run-tutorial-sidebar d-print-none">{% include "run-launch.html" %}</div>
+{%- endif %}

@@ -7,6 +7,8 @@ import os
 import subprocess
 from pathlib import Path
 
+from docutils import nodes
+
 ROOT = Path(__file__).resolve().parent.parent
 # The reactor checkout the site is built against: the pinned submodule, unless the
 # justfile is pointed to another one (`just REACTOR=../reactor docs`).
@@ -69,7 +71,8 @@ html_theme_options = {
     "icon_links": [
         {"name": "Reactor on GitHub", "url": REACTOR_REPO, "icon": "fa-brands fa-github"},
     ],
-    "article_header_end": ["binder-launch"],
+    # run-sidebar: the tutorials' launch button, which stays in view (see below)
+    "secondary_sidebar_items": ["run-sidebar", "page-toc", "edit-this-page", "sourcelink"],
     "footer_start": ["copyright"],
     "footer_end": ["reactor-version"],
 }
@@ -77,11 +80,50 @@ html_context = {
     "reactor_repo": REACTOR_REPO,
     "reactor_commit": reactor_commit,
     "reactor_dirty": reactor_dirty,
-    "binder_url": BINDER_URL,
 }
 templates_path = ["_templates"]
+html_static_path = ["_static"]
+html_css_files = ["reactor.css"]
 
 # The rustdoc output, staged by `just rustdoc` as build/rustdoc/api/rust/, is
 # copied verbatim to api/rust/ of the site.
 _rustdoc = ROOT / "build" / "rustdoc"
 html_extra_path = [str(_rustdoc)] if _rustdoc.is_dir() else []
+
+# -- Running the tutorials ----------------------------------------------------
+
+# Each tutorial gets, under its title, a banner that opens it in JupyterLab on
+# Binder (_templates/run-banner.html), and the same launch button at the top of its
+# right sidebar (run-sidebar.html).
+
+
+def _binder_launch(app, docname):
+    """The URL that opens the notebook of a tutorial on Binder; None for other pages."""
+    if not docname.startswith("tutorials/") or app.env.doc2path(docname).suffix != ".ipynb":
+        return None
+    return f"{BINDER_URL}?urlpath=lab/tree/{docname}.ipynb"
+
+
+def _add_run_banner(app, doctree, docname):
+    launch = _binder_launch(app, docname)
+    section = next(doctree.findall(nodes.section), None)
+    if app.builder.format != "html" or launch is None or section is None:
+        return
+    html = app.builder.templates.render("run-banner.html", {
+        "binder_launch": launch,
+        "run_locally": app.builder.get_relative_uri(docname, "tutorials/index")
+        + "#running-them-yourself",
+    })
+    # right after the title (section[0])
+    section.insert(1, nodes.raw("", html, format="html"))
+
+
+def _add_binder_launch(app, pagename, templatename, context, doctree):
+    if pagename in app.env.all_docs:
+        context["binder_launch"] = _binder_launch(app, pagename)
+
+
+def setup(app):
+    app.connect("doctree-resolved", _add_run_banner)
+    # before the theme drops the sidebar items that render empty without it
+    app.connect("html-page-context", _add_binder_launch, priority=400)
