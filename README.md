@@ -1,6 +1,6 @@
 # reactor-pages
 
-The site of [Reactor](https://github.com/zeroth-research/reactive-modules): hand-written
+The site of [Reactor](https://github.com/zeroth-research/reactor): hand-written
 documentation, tutorials as Jupyter notebooks executed when the site is built, and the API
 docs of the Rust crates. It is published to GitHub Pages from `main`.
 

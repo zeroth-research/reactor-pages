@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # The reactor checkout the site is built against: the pinned submodule, unless the
 # justfile is pointed to another one (`just REACTOR=../reactor docs`).
 REACTOR = ROOT / os.environ.get("REACTOR_DIR", "reactor")
-REACTOR_REPO = "https://github.com/zeroth-research/reactive-modules"
+REACTOR_REPO = "https://github.com/zeroth-research/reactor"
 # Launches the `binder` branch, which CI points to the image of main's tutorials.
 BINDER_URL = "https://mybinder.org/v2/gh/zeroth-research/reactor-pages/binder"
 

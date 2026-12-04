@@ -1,4 +1,4 @@
 [submodule "reactor"]
 	path = reactor
-	url = https://github.com/zeroth-research/reactive-modules.git
+	url = https://github.com/zeroth-research/reactor.git
 	branch = main

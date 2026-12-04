@@ -1,7 +1,7 @@
 # Building Reactor
 
 Reactor is built from its sources, in a clone of
-[its repository](https://github.com/zeroth-research/reactive-modules). You need the standard
+[its repository](https://github.com/zeroth-research/reactor). You need the standard
 Rust development environment and Cargo; for the Python interface, also Python 3.12 or 3.13.
 
 The easiest way to build is with [`just`](https://just.systems/man/en/) (install it with
@@ -19,7 +19,7 @@ or `cargo build`, which builds the project with its default features.
 
 ## With the Python interface
 
-The [justfile](https://github.com/zeroth-research/reactive-modules/blob/main/justfile) uses the
+The [justfile](https://github.com/zeroth-research/reactor/blob/main/justfile) uses the
 [`uv`](https://github.com/astral-sh/uv) package manager. The following command builds the
 project including the Python interface, sets up the virtual environment and installs all
 required Python packages:
@@ -59,7 +59,7 @@ just py-build
    ```
 
 For more details, see the
-[README of the `python` crate](https://github.com/zeroth-research/reactive-modules/blob/main/python/README.md).
+[README of the `python` crate](https://github.com/zeroth-research/reactor/blob/main/python/README.md).
 
 ## Running the tutorials
 
